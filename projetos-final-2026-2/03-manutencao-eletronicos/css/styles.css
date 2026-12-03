@@ -957,7 +957,13 @@ header.site-header {
   text-decoration: underline;
 }
 
-/* ---------- RESPONSIVIDADE ---------- */
+/* ---------- RESPONSIVIDADE (MEDIA QUERIES) ---------- */
+@media (max-width: 900px) {
+  .diferenciais-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 850px) {
   .footer-container {
     flex-direction: column;
@@ -972,9 +978,35 @@ header.site-header {
   }
 }
 
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 60px 20px 80px 20px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .diferenciais-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .hero h1 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 
   .hero-trust-bar {
@@ -989,10 +1021,6 @@ header.site-header {
   .orcamento-titulo,
   .diferenciais-titulo {
     font-size: 1.5rem;
-  }
-  
-  .diferenciais-grid {
-    grid-template-columns: 1fr;
   }
   
   .orcamento-card {
