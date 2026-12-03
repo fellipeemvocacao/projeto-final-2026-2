@@ -18,7 +18,7 @@
 }
 
 /* Reset simples */
-* { 
+*, *::before, *::after { 
   box-sizing: border-box; 
   margin: 0; 
   padding: 0; 
@@ -33,6 +33,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 img { 
@@ -616,9 +617,10 @@ header.site-header {
 /* ---------- WIDGET CHATBOT IA AUXILIAR ---------- */
 .ia-chat-widget {
   position: fixed;
-  bottom: 95px;
-  right: 25px;
-  z-index: 1000;
+  bottom: 90px;
+  right: 20px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
 }
 
 .ia-chat-toggle {
@@ -626,7 +628,7 @@ header.site-header {
   color: #ffffff;
   border: none;
   padding: 12px 18px;
-  border-radius: 50px;
+  border-radius: 30px;
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -648,18 +650,18 @@ header.site-header {
 
 .ia-chat-box {
   display: none;
-  position: absolute;
-  bottom: 60px;
-  right: 0;
-  width: 340px;
-  height: 460px;
+  position: fixed;
+  bottom: 140px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
   background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
   border: 1px solid #eaeaea;
   flex-direction: column;
   overflow: hidden;
-  z-index: 1001;
+  z-index: 10000;
 }
 
 .ia-chat-box.active {
@@ -667,9 +669,9 @@ header.site-header {
 }
 
 .ia-chat-header {
-  background: var(--primary);
+  background: #111111;
   color: #ffffff;
-  padding: 15px;
+  padding: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -696,90 +698,87 @@ header.site-header {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 20px;
   cursor: pointer;
   line-height: 1;
 }
 
 .ia-chat-messages {
   flex: 1;
-  padding: 15px;
+  padding: 10px;
   overflow-y: auto;
+  background: #f9f9f9;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #fdfdfd;
+  gap: 8px;
 }
 
 .ia-message {
+  padding: 8px 12px;
+  border-radius: 8px;
   max-width: 80%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .ia-message.bot {
-  background: #f1f1f1;
+  background: #e9ecef;
   color: #333333;
   align-self: flex-start;
-  border-bottom-left-radius: 2px;
 }
 
 .ia-message.user {
   background: var(--primary);
   color: #ffffff;
   align-self: flex-end;
-  border-bottom-right-radius: 2px;
 }
 
 .ia-chat-suggestions {
-  padding: 8px 12px;
   display: flex;
-  gap: 6px;
+  gap: 5px;
+  padding: 8px;
   overflow-x: auto;
-  background: #fafafa;
-  border-top: 1px solid #eeeeee;
+  background: #eeeeee;
 }
 
 .ia-chat-suggestions button {
-  white-space: nowrap;
   background: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 15px;
   padding: 4px 10px;
-  font-size: 0.75rem;
+  font-size: 12px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.2s ease;
 }
 
 .ia-chat-suggestions button:hover {
-  background: #eee;
+  background: #eeeeee;
 }
 
 .ia-chat-input-area {
   display: flex;
-  padding: 10px;
-  border-top: 1px solid #eeeeee;
+  padding: 8px;
+  border-top: 1px solid #dddddd;
   background: #ffffff;
 }
 
 .ia-chat-input-area input {
   flex: 1;
-  border: 1px solid #dddddd;
-  border-radius: 20px;
-  padding: 8px 12px;
-  font-size: 0.85rem;
+  border: 1px solid #cccccc;
+  padding: 8px;
+  border-radius: 4px;
   outline: none;
+  font-size: 0.85rem;
 }
 
 .btn-ia-send {
   background: var(--primary);
   color: #ffffff;
   border: none;
-  border-radius: 20px;
-  padding: 8px 14px;
-  margin-left: 6px;
+  padding: 8px 12px;
+  margin-left: 5px;
+  border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -788,32 +787,31 @@ header.site-header {
 /* ---------- BOTÃO FLUTUANTE WHATSAPP ---------- */
 .whatsapp-float {
   position: fixed;
-  width: 58px;
-  height: 58px;
-  bottom: 25px;
-  right: 25px;
-  background-color: #25d366;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--accent);
   color: #ffffff;
-  border-radius: 50px;
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  z-index: 100;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 999;
   text-decoration: none;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.3s ease, background-color 0.25s ease;
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
   background-color: #1eb954;
 }
 
 /* ---------- ESTILOS DO RODAPÉ ---------- */
 .site-footer {
-  background-color: #f7f7f9; /* Fundo off-white idêntico à imagem */
+  background-color: #f7f7f9;
   color: #444444;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   padding-top: 60px;
@@ -829,25 +827,22 @@ header.site-header {
   gap: 40px;
 }
 
-/* COLUNAS */
 .footer-col {
   flex: 1;
 }
 
 .col-sobre {
-  flex: 1.2; /* Dar um pouco mais de espaço para o texto descritivo */
+  flex: 1.2;
 }
 
-/* TÍTULOS DE SEÇÃO EM REX/AZUL SUAVE */
 .footer-title {
-  color: #6366f1; /* Tom de azul/púrpura suave idêntico à imagem */
+  color: #6366f1;
   font-size: 1.8rem;
   font-weight: 400;
   margin-top: 0;
   margin-bottom: 20px;
 }
 
-/* PARÁGRAFO E TEXTOS */
 .footer-col p {
   font-size: 0.95rem;
   line-height: 1.6;
@@ -855,9 +850,8 @@ header.site-header {
   margin: 0 0 15px 0;
 }
 
-/* LINK DE DESTAQUE ("Saiba Mais") */
 .footer-link-highlight {
-  color: #f97316; /* Laranja da imagem */
+  color: #f97316;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
@@ -867,7 +861,6 @@ header.site-header {
   text-decoration: underline;
 }
 
-/* NAVEGAÇÃO DO MENU */
 .footer-nav {
   list-style: none;
   padding: 0;
@@ -889,7 +882,6 @@ header.site-header {
   color: #6366f1;
 }
 
-/* ENDEREÇO E CONTATOS */
 .footer-address {
   font-style: normal;
 }
@@ -910,7 +902,6 @@ header.site-header {
   color: #6366f1;
 }
 
-/* ÍCONES DAS REDES SOCIAIS */
 .footer-socials {
   display: flex;
   gap: 12px;
@@ -929,7 +920,7 @@ header.site-header {
 .social-icon svg {
   width: 32px;
   height: 32px;
-  fill: #84cc16; /* Verde-lima característico dos ícones da imagem */
+  fill: #84cc16;
 }
 
 .social-icon:hover {
@@ -937,7 +928,6 @@ header.site-header {
   opacity: 0.85;
 }
 
-/* BARRA DE COPYRIGHT DO SUB-RODAPÉ */
 .footer-bottom {
   border-top: 1px solid #e5e5e5;
   padding: 25px 20px;
@@ -959,7 +949,7 @@ header.site-header {
 }
 
 .footer-bottom a {
-  color: #f97316; /* Laranja da imagem */
+  color: #f97316;
   text-decoration: none;
 }
 
@@ -1010,142 +1000,18 @@ header.site-header {
   }
 
   .whatsapp-float {
-    width: 50px;
-    height: 50px;
-    bottom: 20px;
-    right: 20px;
+    width: 48px;
+    height: 48px;
+    bottom: 15px;
+    right: 15px;
   }
-}
 
-/* ==========================================================
-   CSS DO CHATBOT DE IA E ELEMENTOS FLUTUANTES
-   ========================================================== */
-.ia-chat-widget {
-  position: fixed;
-  bottom: 90px;
-  right: 20px;
-  z-index: 9999;
-  font-family: Arial, sans-serif;
-}
-
-.ia-chat-toggle {
-  background: #007bff;
-  color: #fff;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 30px;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  font-weight: bold;
-}
-
-.ia-chat-box {
-  display: none; /* Escondido por padrão */
-  position: fixed;
-  bottom: 140px;
-  right: 20px;
-  width: 320px;
-  height: 420px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-  flex-direction: column;
-  overflow: hidden;
-  z-index: 10000;
-}
-
-/* Exibe o chat quando a classe active é adicionada via JS */
-.ia-chat-box.active {
-  display: flex !important;
-}
-
-.ia-chat-header {
-  background: #111;
-  color: #fff;
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.ia-chat-messages {
-  flex: 1;
-  padding: 10px;
-  overflow-y: auto;
-  background: #f9f9f9;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ia-message {
-  padding: 8px 12px;
-  border-radius: 8px;
-  max-width: 80%;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.ia-message.bot {
-  background: #e9ecef;
-  color: #333;
-  align-self: flex-start;
-}
-
-.ia-message.user {
-  background: #007bff;
-  color: #fff;
-  align-self: flex-end;
-}
-
-.ia-chat-suggestions {
-  display: flex;
-  gap: 5px;
-  padding: 8px;
-  overflow-x: auto;
-  background: #eee;
-}
-
-.ia-chat-suggestions button {
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 15px;
-  padding: 4px 10px;
-  font-size: 12px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.ia-chat-input-area {
-  display: flex;
-  padding: 8px;
-  border-top: 1px solid #ddd;
-  background: #fff;
-}
-
-.ia-chat-input-area input {
-  flex: 1;
-  border: 1px solid #ccc;
-  padding: 8px;
-  border-radius: 4px;
-}
-
-.btn-ia-send {
-  background: #007bff;
-  color: #fff;
-  border: none;
-  padding: 8px 12px;
-  margin-left: 5px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.ia-chat-close {
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
+  .ia-chat-box {
+    width: calc(100vw - 30px);
+    right: 15px;
+    bottom: 130px;
+    height: 380px;
+  }
 }
 .whatsapp-float {
     position: fixed;
