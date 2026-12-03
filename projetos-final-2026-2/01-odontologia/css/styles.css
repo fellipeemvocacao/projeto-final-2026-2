@@ -8,6 +8,7 @@
 body {
     background-color: #f9f9f9;
     color: #333;
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada */
 }
 
 /* Header */
@@ -131,7 +132,7 @@ header {
 
 .tips-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -186,60 +187,12 @@ header {
     line-height: 1.5;
 }
 
-.treatments-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
 .icons-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     max-width: 1200px;
     margin: 0 auto;
-}
-.treatment-card {
-    background-color: #ffffff; /* Fundo branco para destacar do fundo da página */
-    border: 1px solid #e0e0e0; /* Uma borda bem suave */
-    border-radius: 8px;        /* Deixa os cantos arredondados */
-    padding: 24px;             /* Espaçamento interno para o texto não colar nas bordas */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Sombra leve para dar profundidade */
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animação suave */
-}
-.treatment-card {
-    overflow: hidden; /* Garante que a imagem respeite as bordas arredondadas do card */
-    padding: 0;       /* Remove o padding padrão para a imagem encostar nas bordas */
-}
-
-/* O conteúdo (título e texto) ganha um padding interno */
-.treatment-card h3, 
-.treatment-card p {
-    padding: 0 20px;
-}
-
-.treatment-card h3 {
-    margin-top: 20px;
-}
-
-.treatment-card p {
-    margin-bottom: 20px;
-}
-
-.treatment-card img {
-    width: 100%;       /* Ocupa toda a largura do card */
-    height: 160px;     /* Altura fixa para todas ficarem iguais */
-    object-fit: cover; /* Evita que a imagem distorça */
-    display: block;
-    margin: 0;
-}
-
-/* Efeito legal ao passar o mouse por cima do card */
-.treatment-card:hover {
-    transform: translateY(-4px); /* Sobe um pouquinho */
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1); /* Aumenta a sombra */
 }
 
 .icon-item {
@@ -260,6 +213,70 @@ header {
 .icon-item:hover {
     transform: translateY(-4px);
     border-bottom: 3px solid #0099cc;
+}
+
+/* Treatments Page / Grid Section */
+.treatments-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: left;
+}
+
+.treatments-page h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.treatment-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.treatment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.treatment-card img {
+    width: 100%;
+    height: 300px; /* Ajustado levemente para caber melhor em telas menores */
+    object-fit: cover;
+    display: block;
+}
+
+.treatment-card h3,
+.treatment-card p {
+    padding: 0 24px;
+}
+
+.treatment-card h3 {
+    font-size: 1.25rem;
+    color: #222;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.treatment-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
 }
 
 /* Rodapé */
@@ -310,7 +327,7 @@ footer {
     color: #7f8c8d;
 }
 
-/* Botão WhatsApp Flutuante */
+/* Botão WhatsApp Flutuante & Chatbot */
 .whatsapp-float {
     position: fixed;
     bottom: 20px;
@@ -334,328 +351,208 @@ footer {
 }
 
 .chatbot-container {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9999;
-        }
-
-        /* BOTÃO DE ABRIR O CHAT */
-        .chatbot-toggle {
-            background-color: #0099cc;
-            color: #ffffff;
-            border: none;
-            padding: 14px 22px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 14px rgba(0, 153, 204, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .chatbot-toggle:hover {
-            background-color: #007bb5;
-            transform: translateY(-2px);
-        }
-
-        /* CAIXA DE CONVERSA */
-        .chatbot-box {
-            width: 360px;
-            height: 520px;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            display: flex;
-            flex-direction: column;
-            position: absolute;
-            bottom: 65px;
-            right: 0;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            transform-origin: bottom right;
-        }
-
-        .chatbot-box.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.8) translateY(20px);
-        }
-
-        /* CABEÇALHO DO CHAT */
-        .chatbot-header {
-            background: linear-gradient(135deg, #0099cc, #007bb5);
-            color: #ffffff;
-            padding: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chatbot-header .header-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .chatbot-header .avatar {
-            width: 36px;
-            height: 36px;
-            background: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .chatbot-header h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .chatbot-header p {
-            font-size: 0.75rem;
-            opacity: 0.85;
-        }
-
-        .chatbot-header button {
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.5rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 4px;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .chatbot-header button:hover {
-            opacity: 1;
-        }
-
-        /* CORPO DO CHAT */
-        .chatbot-body {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background: #f8fafc;
-        }
-
-        /* MENSAGENS */
-        .bot-msg, .user-msg {
-            padding: 10px 14px;
-            border-radius: 14px;
-            font-size: 0.875rem;
-            line-height: 1.45;
-            max-width: 85%;
-            word-break: break-word;
-            animation: fadeIn 0.2s ease-in-out;
-        }
-
-        .bot-msg {
-            background: #ffffff;
-            color: #1e293b;
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-        }
-
-        .user-msg {
-            background: #0099cc;
-            color: #ffffff;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
-
-        /* BOTÕES DE OPÇÕES RÁPIDAS (QUICK REPLIES) */
-        .chat-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 4px;
-            align-self: flex-start;
-        }
-
-        .opt-btn {
-            background-color: #e0f2fe;
-            color: #007bb5;
-            border: 1px solid #bae6fd;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .opt-btn:hover {
-            background-color: #0099cc;
-            color: #ffffff;
-            border-color: #0099cc;
-        }
-
-        /* INDICADOR DE DIGITAÇÃO */
-        .typing {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 10px 14px;
-        }
-
-        .typing span {
-            width: 6px;
-            height: 6px;
-            background-color: #94a3b8;
-            border-radius: 50%;
-            animation: blink 1.4s infinite ease-in-out both;
-        }
-
-        .typing span:nth-child(1) { animation-delay: -0.32s; }
-        .typing span:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes blink {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* RODAPÉ E CAMPO DE ENTRADA */
-        .chatbot-footer {
-            display: flex;
-            padding: 10px;
-            border-top: 1px solid #e2e8f0;
-            background: #ffffff;
-            gap: 8px;
-        }
-
-        .chatbot-footer input {
-            flex: 1;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 20px;
-            outline: none;
-            font-size: 0.875rem;
-            color: #1e293b;
-            transition: border-color 0.2s;
-        }
-
-        .chatbot-footer input:focus {
-            border-color: #0099cc;
-        }
-
-        .chatbot-footer button {
-            background: #0099cc;
-            color: #ffffff;
-            border: none;
-            padding: 0 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: background-color 0.2s;
-        }
-
-        .chatbot-footer button:hover {
-            background-color: #007bb5;
-        }
-
-        /* ADAPTAÇÃO PARA TELAS MENORES */
-        @media (max-width: 480px) {
-            .chatbot-container {
-                bottom: 15px;
-                right: 15px;
-            }
-            .chatbot-box {
-                width: calc(100vw - 30px);
-                height: 80vh;
-                bottom: 60px;
-            }
-        }
-/* Container principal da seção para centralizar e alinhar o texto corretamente */
-.treatments-page {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-    text-align: left; /* Garante que o título e subtítulo fiquem alinhados */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
 }
 
-.treatments-page h2 {
-    font-size: 2rem;
-    color: #333;
-    margin-bottom: 10px;
+.chatbot-toggle {
+    background-color: #0099cc;
+    color: #ffffff;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 14px rgba(0, 153, 204, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
 }
 
-.section-desc {
-    color: #666;
-    font-size: 1rem;
-    margin-bottom: 40px;
-    max-width: 800px;
-}
-
-/* Grid que organiza os cards lado a lado */
-.treatments-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    justify-content: center;
-}
-
-/* Estilo completo do Card do Dentista */
-.treatment-card {
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    overflow: hidden; /* Mantém a foto arredondada dentro do card */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+.chatbot-box {
+    width: 360px;
+    height: 520px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: absolute;
+    bottom: 65px;
+    right: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transform-origin: bottom right;
 }
 
-.treatment-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+.chatbot-box.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8) translateY(20px);
 }
 
-/* Foto do dentista ocupando o topo perfeitamente */
-.treatment-card img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover; /* Evita que a foto fique esticada ou distorcida */
-    display: block;
+.chatbot-header {
+    background: linear-gradient(135deg, #0099cc, #007bb5);
+    color: #ffffff;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Espaçamento interno para os textos dentro do card */
-.treatment-card h3,
-.treatment-card p {
-    padding: 0 24px;
+.chatbot-body {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8fafc;
 }
 
-.treatment-card h3 {
-    font-size: 1.25rem;
-    color: #222;
-    margin-top: 20px;
-    margin-bottom: 10px;
+.bot-msg, .user-msg {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    max-width: 85%;
+    word-break: break-word;
 }
 
-.treatment-card p {
-    color: #555;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 15px;
+.bot-msg {
+    background: #ffffff;
+    color: #1e293b;
+    align-self: flex-start;
+    border: 1px solid #e2e8f0;
+}
+
+.user-msg {
+    background: #0099cc;
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+.chatbot-footer {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    gap: 8px;
+}
+
+.chatbot-footer input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    outline: none;
+    font-size: 0.875rem;
+}
+
+.chatbot-footer button {
+    background: #0099cc;
+    color: #ffffff;
+    border: none;
+    padding: 0 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   MEDIA QUERIES (RESPONSIVIDADE PARA CELULAR)
+   ========================================== */
+
+@media (max-width: 768px) {
+    /* Header */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+
+    .main-nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 40px 20px;
+        min-height: auto;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr; /* Empilha o texto e a imagem */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .badge {
+        margin: 0 auto 15px auto;
+    }
+
+    .hero-image-area img {
+        max-height: 280px;
+    }
+
+    /* Sections padding */
+    .tips-section, 
+    .comfort-section {
+        padding: 40px 20px;
+    }
+
+    /* Icons grid no celular (vira 2 colunas para otimizar espaço) */
+    .icons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    /* Rodapé */
+    footer {
+        padding: 40px 20px 20px 20px;
+    }
+}
+
+/* Telas muito pequenas (Celulares estreitos < 480px) */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.7rem;
+    }
+
+    .icons-grid {
+        grid-template-columns: 1fr; /* Vira uma coluna única se necessário */
+    }
+
+    .chatbot-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .chatbot-box {
+        width: calc(100vw - 30px);
+        height: 75vh;
+        bottom: 60px;
+        right: -10px; /* Ajuste para não estourar a tela */
+    }
+
+    .whatsapp-float {
+        bottom: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+    }
 }
