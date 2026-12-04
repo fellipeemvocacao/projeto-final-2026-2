@@ -1,10 +1,13 @@
 :root {
-  --primary-red: #cc0000;
-  --primary-red-dark: #990000;
-  --bg-dark-overlay: rgba(18, 18, 18, 0.90);
-  --text-white: #ffffff;
-  --text-gray: #d1d5db;
-  --accent-yellow: #f1c40f;
+  --bg-page: #faf6f5;
+  --bg-card: #ffffff;
+  --primary-wine: #6d213c;
+  --primary-wine-hover: #52172c;
+  --accent-rosegold: #c58f76;
+  --soft-pink: #f3e6e3;
+  --text-dark: #2c1e22;
+  --text-muted: #6e5d62;
+  --border-light: #eadad6;
 }
 
 * {
@@ -16,59 +19,60 @@
 
 body {
   min-height: 100vh;
-  background-color: #121212;
-  color: var(--text-white);
+  background-color: var(--bg-page);
+  color: var(--text-dark);
   display: flex;
   flex-direction: column;
 }
 
+/* Cabeçalho */
 .site-header-top {
   width: 100%;
-  background-color: #111827;
+  background-color: var(--bg-card);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(109, 33, 60, 0.05);
 }
 
 .nav-container-top {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 15px 20px;
+  padding: 18px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .logo-top h1 a {
-  color: #ffffff;
+  color: var(--primary-wine);
   text-decoration: none;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .nav-menu-top ul {
   display: flex;
   list-style: none;
-  gap: 15px;
+  gap: 12px;
 }
 
 .nav-menu-top a {
-  color: #d1d5db;
+  color: var(--text-muted);
   text-decoration: none;
   font-size: 0.85rem;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 4px;
-  white-space: nowrap;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 50px;
   transition: all 0.3s ease;
 }
 
 .nav-menu-top a:hover,
 .nav-menu-top a.active {
   color: #ffffff;
-  background-color: #16a34a;
+  background-color: var(--primary-wine);
 }
 
 .menu-toggle {
@@ -85,7 +89,7 @@ body {
 .menu-toggle .bar {
   height: 3px;
   width: 100%;
-  background-color: #ffffff;
+  background-color: var(--primary-wine);
   border-radius: 2px;
 }
 
@@ -96,95 +100,445 @@ body {
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: #111827;
+    background-color: var(--bg-card);
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-out;
   }
-  .nav-menu-top.open { max-height: 350px; }
+  .nav-menu-top.open {
+    max-height: 320px;
+    border-bottom: 1px solid var(--border-light);
+  }
   .nav-menu-top ul {
     flex-direction: column;
     padding: 20px;
-    gap: 15px;
+    gap: 12px;
     align-items: center;
   }
 }
 
 .main-content {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px;
   flex: 1;
 }
 
-.secao-pilares, .secao-conquistas {
+/* Hero Assimétrico (Novo Formato) */
+.hero-salao {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  background-color: var(--soft-pink);
+  border-radius: 24px;
+  padding: 50px;
+  margin-bottom: 70px;
+}
+
+.badge-destaque {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--primary-wine);
+  background-color: rgba(197, 143, 118, 0.25);
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.hero-texto h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--primary-wine);
+  margin-bottom: 18px;
+}
+
+.hero-texto p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.hero-botoes {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-primario {
+  background-color: var(--primary-wine);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primario:hover {
+  background-color: var(--primary-wine-hover);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--primary-wine);
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid var(--primary-wine);
+  transition: all 0.3s ease;
+}
+
+.btn-secundario:hover {
+  background-color: var(--primary-wine);
+  color: #ffffff;
+}
+
+.hero-imagem img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(109, 33, 60, 0.15);
+}
+
+@media (max-width: 850px) {
+  .hero-salao {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+  .hero-texto h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Pilares / Especialidades */
+.secao-pilares {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 70px;
 }
 
 .titulo-principal {
   font-size: 2rem;
   font-weight: 900;
-  color: var(--text-white);
+  color: var(--primary-wine);
   margin-bottom: 40px;
 }
 
 .grid-pilares {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
 }
 
 .pilar-card {
-  background: var(--bg-dark-overlay);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 30px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 35px 25px;
   text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pilar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(109, 33, 60, 0.08);
 }
 
 .pilar-icon {
-  font-size: 2.5rem;
-  color: var(--accent-yellow);
-  margin-bottom: 15px;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: var(--soft-pink);
+  color: var(--primary-wine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
 }
 
 .pilar-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 800;
   margin-bottom: 10px;
+  color: var(--text-dark);
 }
 
 .pilar-card p {
-  font-size: 0.9rem;
-  color: var(--text-gray);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
 }
 
-.conquista-banner {
-  background: var(--bg-dark-overlay);
-  border: 2px solid var(--accent-yellow);
-  border-radius: 12px;
+/* Destaque Split (Substitui o antigo banner) */
+.secao-destaque-especial {
+  margin-bottom: 40px;
+}
+
+.destaque-split {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  overflow: hidden;
   align-items: center;
-  padding: 30px;
-  gap: 20px;
 }
 
-.conquista-foto img {
+.destaque-img img {
   width: 100%;
-  max-height: 250px;
+  height: 100%;
+  min-height: 320px;
   object-fit: cover;
-  border-radius: 8px;
+  display: block;
 }
 
+.destaque-info {
+  padding: 45px;
+  text-align: left;
+}
+
+.destaque-info h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-wine);
+  margin-bottom: 15px;
+}
+
+.destaque-info p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.link-detalhes {
+  color: var(--primary-wine);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link-detalhes:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .destaque-split {
+    grid-template-columns: 1fr;
+  }
+  .destaque-info {
+    padding: 30px;
+  }
+}
+
+/* Página de Serviços */
+.grid-servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  text-align: left;
+}
+
+.card-servico {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card-servico:hover {
+  transform: translateY(-5px);
+}
+
+.card-servico img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-servico-corpo {
+  padding: 24px;
+}
+
+.card-servico-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-servico-topo h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.preco-tag {
+  background-color: var(--soft-pink);
+  color: var(--primary-wine);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 5px 12px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.card-servico-corpo p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Página de Equipe */
+.grid-equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.card-membro {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.card-membro img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+}
+
+.membro-info {
+  padding: 25px;
+}
+
+.membro-info h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary-wine);
+  margin-bottom: 4px;
+}
+
+.membro-info .cargo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-rosegold);
+  margin-bottom: 12px;
+}
+
+.membro-info p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Formulário de Agendamento */
+.secao-formulario {
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.form-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(109, 33, 60, 0.05);
+}
+
+.form-container h3 {
+  font-size: 1.5rem;
+  color: var(--primary-wine);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-padrao {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 600px) {
+  .form-linha { grid-template-columns: 1fr; }
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-grupo label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+  outline: none;
+  border-color: var(--primary-wine);
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.feedback-msg {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-wine);
+  margin-top: 8px;
+}
+
+/* Rodapé */
 .site-footer {
   width: 100%;
-  background: #0b0f19;
-  color: var(--text-gray);
+  background-color: var(--primary-wine);
+  color: #f3e6e3;
   text-align: center;
-  padding: 20px;
+  padding: 24px;
   margin-top: auto;
   font-size: 0.85rem;
 }

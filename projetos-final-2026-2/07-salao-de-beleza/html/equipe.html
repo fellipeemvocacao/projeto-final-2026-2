@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipe | Studio Bella - Salão de Beleza</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html">✨ Studio Bella</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="servicos.html">SERVIÇOS</a></li>
+          <li><a href="equipe.html" class="active">EQUIPE</a></li>
+          <li><a href="contato.html">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-pilares">
+      <span class="badge-destaque">PROFISSIONAIS</span>
+      <h2 class="titulo-principal">CONHEÇA NOSSA EQUIPE</h2>
+
+      <div class="grid-equipe">
+        <div class="card-membro">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&q=80" alt="Camila Ribeiro">
+          <div class="membro-info">
+            <h3>Camila Ribeiro</h3>
+            <span class="cargo">Hair Stylist & Colorimetrista</span>
+            <p>Especialista em loiros saudáveis, mechas criativas e cortes de visagismo com 10 anos de experiência.</p>
+          </div>
+        </div>
+
+        <div class="card-membro">
+          <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=500&q=80" alt="Juliana Martins">
+          <div class="membro-info">
+            <h3>Juliana Martins</h3>
+            <span class="cargo">Esteticista & Designer</span>
+            <p>Focada em revitalização facial, design estratégico de sobrancelhas e micropigmentação fio a fio.</p>
+          </div>
+        </div>
+
+        <div class="card-membro">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" alt="Fernanda Costa">
+          <div class="membro-info">
+            <h3>Fernanda Costa</h3>
+            <span class="cargo">Nail Designer & Maquiadora</span>
+            <p>Especialista em alongamento em fibra, esmaltação em gel e produção completa para noivas e madrinhas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Studio Bella Salão de Beleza. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>

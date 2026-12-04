@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato & Agendamento | Studio Bella</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html">✨ Studio Bella</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="servicos.html">SERVIÇOS</a></li>
+          <li><a href="equipe.html">EQUIPE</a></li>
+          <li><a href="contato.html" class="active">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-pilares">
+      <span class="badge-destaque">ATENDIMENTO</span>
+      <h2 class="titulo-principal">AGENDE SEU HORÁRIO</h2>
+      <div class="grid-pilares">
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>Endereço</h3>
+          <p>Av. das Flores, 1280 - Jardim Europa<br>São Paulo - SP</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-clock"></i></div>
+          <h3>Funcionamento</h3>
+          <p>Terça a Sábado: 09h às 20h<br>Domingo e Segunda: Fechado</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <h3>WhatsApp</h3>
+          <p>(11) 99123-4567<br>@studiobella.oficial</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-formulario">
+      <div class="form-container">
+        <h3>Pré-Agendamento Online</h3>
+        <form id="formAgendamento" class="form-padrao">
+          <div class="form-grupo">
+            <label for="nomeCliente">Seu Nome</label>
+            <input type="text" id="nomeCliente" required placeholder="Digite seu nome completo">
+          </div>
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label for="telefoneCliente">WhatsApp</label>
+              <input type="tel" id="telefoneCliente" required placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-grupo">
+              <label for="dataAgendamento">Data Preferencial</label>
+              <input type="date" id="dataAgendamento" required>
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label for="servicoEscolhido">Serviço Desejado</label>
+            <select id="servicoEscolhido" required>
+              <option value="">Selecione um procedimento...</option>
+              <option value="Corte & Finalização">Corte & Finalização</option>
+              <option value="Mechas & Iluminado">Mechas & Iluminado</option>
+              <option value="Manicure & Pedicure">Manicure & Pedicure</option>
+              <option value="Limpeza de Pele">Limpeza de Pele</option>
+              <option value="Maquiagem Social">Maquiagem Social</option>
+            </select>
+          </div>
+
+          <div class="form-grupo">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea id="observacoes" rows="3" placeholder="Preferência de horário ou profissional..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primario btn-full">Solicitar Agendamento</button>
+          <p id="feedbackAgendamento" class="feedback-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Studio Bella Salão de Beleza. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>

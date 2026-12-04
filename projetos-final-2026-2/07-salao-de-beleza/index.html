@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✨ Studio Bella - Salão de Beleza</title>
+  <title>✨ Studio Bella - Salão de Beleza & Estética</title>
   <link rel="stylesheet" href="./css/estilo.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -12,7 +12,7 @@
   <header class="site-header-top">
     <div class="nav-container-top">
       <div class="logo-top">
-        <h1><a href="index.html" class="active">✨ Studio Bella</a></h1>
+        <h1><a href="index.html">✨ Studio Bella</a></h1>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -20,17 +20,32 @@
       <nav class="nav-menu-top" id="navMenu">
         <ul>
           <li><a href="index.html" class="active">HOME</a></li>
-          <li><a href="#servicos">SERVIÇOS</a></li>
-          <li><a href="#equipe">EQUIPE</a></li>
-          <li><a href="#contato">CONTATO</a></li>
+          <li><a href="html/servicos.html">SERVIÇOS</a></li>
+          <li><a href="html/equipe.html">EQUIPE</a></li>
+          <li><a href="html/contato.html">CONTATO</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
+    <section class="hero-salao">
+      <div class="hero-texto">
+        <span class="badge-destaque">BELEZA & BEM-ESTAR</span>
+        <h2>VALORIZE A SUA BELEZA NATURAL</h2>
+        <p>Um espaço exclusivo pensado para cuidar dos seus cabelos, unhas e pele com técnicas modernas e atendimento personalizado.</p>
+        <div class="hero-botoes">
+          <a href="contato.html" class="btn-primario">Agendar Horário</a>
+          <a href="servicos.html" class="btn-secundario">Ver Serviços</a>
+        </div>
+      </div>
+      <div class="hero-imagem">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Interior do Studio Bella">
+      </div>
+    </section>
+
     <section class="secao-pilares">
-      <h2 class="titulo-principal">VALORIZE A SUA BELEZA NATURAL</h2>
+      <h2 class="titulo-principal">NOSSAS ESPECIALIDADES</h2>
       <div class="grid-pilares">
         <div class="pilar-card">
           <div class="pilar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
@@ -50,18 +65,16 @@
       </div>
     </section>
 
-    <section class="secao-conquistas" id="servicos">
-      <h2>NOSSOS PRINCIPAIS SERVIÇOS</h2>
-      <div class="conquista-banner">
-        <div class="conquista-selo">
-          <span>MECHAS & BLONDES</span>
-          <small>Especialidade</small>
+    <section class="secao-destaque-especial">
+      <div class="destaque-split">
+        <div class="destaque-img">
+          <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80" alt="Mechas e Blondes">
         </div>
-        <div class="conquista-foto">
-          <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="Cabelo loiro tratado">
-        </div>
-        <div class="conquista-legenda">
-          <strong>Técnicas avançadas de descoloração mantendo a saúde e o brilho dos fios.</strong>
+        <div class="destaque-info">
+          <span class="badge-destaque">ESPECIALIDADE DA CASA</span>
+          <h3>Mechas & Blondes Iluminados</h3>
+          <p>Técnicas avançadas de descoloração com proteção térmica e reconstrução imediata, mantendo a saúde, maciez e o brilho intenso dos fios.</p>
+          <a href="servicos.html" class="link-detalhes">Conhecer pacotes capilares <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </section>
