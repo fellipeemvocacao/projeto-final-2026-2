@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍞 Padaria & Confeitaria Sabor Dourado</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html" class="active">🥖 Sabor Dourado</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html" class="active">HOME</a></li>
+          <li><a href="#produtos">PRODUTOS</a></li>
+          <li><a href="#encomendas">ENCOMENDAS</a></li>
+          <li><a href="#contato">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-pilares">
+      <h2 class="titulo-principal">TRADIÇÃO E FRESCOR TODOS OS DIAS</h2>
+      <div class="grid-pilares">
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-bread-slice"></i></div>
+          <h3>Pães Artesanais</h3>
+          <p>Assados várias vezes ao dia, crocantes por fora e macios por dentro.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-cake-candles"></i></div>
+          <h3>Confeitaria Fina</h3>
+          <p>Bolos, tortas e doces preparados com ingredientes selecionados.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <h3>Café Especial</h3>
+          <p>Grãos moídos na hora para acompanhar o seu café da manhã ou lanche.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-produtos" id="produtos">
+      <h2 class="titulo-principal">NOSSOS DESTAQUES</h2>
+      <div class="grid-unidades">
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Pão Francês Quentinho</h3>
+            <p>Sai a cada 30 minutos</p>
+            <span class="telefone">R$ 1,20 (unid)</span>
+          </div>
+        </div>
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Bolos Decorados</h3>
+            <p>Encomendas para aniversários e festas</p>
+            <span class="telefone">A partir de R$ 60,00/kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Padaria Sabor Dourado. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>

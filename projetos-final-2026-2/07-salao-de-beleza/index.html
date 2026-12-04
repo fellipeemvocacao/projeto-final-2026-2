@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Studio Bella - Salão de Beleza</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html" class="active">✨ Studio Bella</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html" class="active">HOME</a></li>
+          <li><a href="#servicos">SERVIÇOS</a></li>
+          <li><a href="#equipe">EQUIPE</a></li>
+          <li><a href="#contato">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-pilares">
+      <h2 class="titulo-principal">VALORIZE A SUA BELEZA NATURAL</h2>
+      <div class="grid-pilares">
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Cabelos & Coloração</h3>
+          <p>Cortes modernos, mechas, luzes e tratamentos reconstrutivos profundos.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+          <h3>Manicure & Pedicure</h3>
+          <p>Esmaltação em gel, unhas decoradas e cuidados completos para mãos e pés.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-face-smile"></i></div>
+          <h3>Estética Facial</h3>
+          <p>Limpeza de pele, design de sobrancelhas e micropigmentação.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-conquistas" id="servicos">
+      <h2>NOSSOS PRINCIPAIS SERVIÇOS</h2>
+      <div class="conquista-banner">
+        <div class="conquista-selo">
+          <span>MECHAS & BLONDES</span>
+          <small>Especialidade</small>
+        </div>
+        <div class="conquista-foto">
+          <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="Cabelo loiro tratado">
+        </div>
+        <div class="conquista-legenda">
+          <strong>Técnicas avançadas de descoloração mantendo a saúde e o brilho dos fios.</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Studio Bella Salão de Beleza. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>
