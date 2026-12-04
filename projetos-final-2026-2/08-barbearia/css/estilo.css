@@ -58,16 +58,17 @@ body {
 .nav-menu-top ul {
   display: flex;
   list-style: none;
-  gap: 20px;
+  gap: 15px;
 }
 
 .nav-menu-top a {
   color: #d1d5db;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 4px;
+  white-space: nowrap; /* Impede que o texto quebre em duas linhas */
   transition: all 0.3s ease;
 }
 
@@ -124,17 +125,6 @@ body {
     gap: 15px;
     align-items: center;
   }
-
-  .nav-menu-top a {
-  color: #d1d5db;
-  text-decoration: none;
-  font-size: 0.8rem; /* Reduzido levemente de 0.9rem para caber melhor */
-  font-weight: 600;
-  padding: 6px 10px;  /* Ajustado o espaçamento interno */
-  border-radius: 4px;
-  white-space: nowrap; /* Impede que o texto quebre em duas linhas */
-  transition: all 0.3s ease;
-}
 }
 
 .social-icons {
@@ -514,6 +504,58 @@ body {
   transform: translateY(-2px);
 }
 
+/* Páginas Internas */
+.main-internal {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.card-conteudo-pagina {
+  background: var(--bg-dark-overlay);
+  border: 2px solid rgba(204, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.card-conteudo-pagina h2 {
+  color: var(--accent-yellow);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.card-conteudo-pagina p {
+  color: var(--text-gray);
+  line-height: 1.6;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+
+.acao-centro {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.btn-voltar {
+  display: inline-block;
+  background: var(--primary-red);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-voltar:hover {
+  background: var(--primary-red-dark);
+}
+
 /* Rodapé */
 .site-footer {
   width: 100%;
@@ -533,5 +575,9 @@ body {
   }
   .planos-container {
     grid-template-columns: 1fr;
+  }
+  .nav-container-top {
+    flex-direction: column;
+    gap: 12px;
   }
 }
