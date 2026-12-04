@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turmas e Horários - Escolinha Craques</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1>⚽ CRAQUES</h1>
+      </div>
+      <nav class="nav-menu-top">
+        <ul>
+          <li><a href="../index.html">HOME</a></li>
+          <li><a href="nos.html">A ESCOLA</a></li>
+          <li><a href="turmas.html" class="active">TURMAS</a></li>
+          <li><a href="feedback.html">FEEDBACKS</a></li>
+          <li><a href="contato.html">CONTATO</a></li>
+        </ul>
+      </nav>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-internal">
+    <section class="card-conteudo-pagina">
+      <h2>Turmas e Horários</h2>
+      <p>Confira nossa grade de horários semanal para as modalidades de Futebol e Vôlei, dividida por faixa etária.</p>
+
+      <div class="tabela-container">
+        <table class="tabela-horarios">
+          <thead>
+            <tr>
+              <th>Turma / Faixa Etária</th>
+              <th>Modalidade</th>
+              <th>Horário</th>
+              <th>Dias</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Iniciante (6 a 10 anos) -->
+            <tr>
+              <td rowspan="2" class="turma-nome">Iniciante<br><small>(6 a 10 anos)</small></td>
+              <td>Futebol</td>
+              <td>08h00 - 11h00</td>
+              <td>Terça e Quinta</td>
+            </tr>
+            <tr>
+              <td>Vôlei</td>
+              <td>14h00 - 17h00</td>
+              <td>Terça e Quinta</td>
+            </tr>
+
+            <!-- Intermediária (11 a 13 anos) -->
+            <tr>
+              <td rowspan="2" class="turma-nome">Intermediária<br><small>(11 a 13 anos)</small></td>
+              <td>Futebol</td>
+              <td>10h00 - 11h30</td>
+              <td>Segunda e Quarta</td>
+            </tr>
+            <tr>
+              <td>Vôlei</td>
+              <td>17h00 - 19h00</td>
+              <td>Segunda e Quarta</td>
+            </tr>
+
+            <!-- Juvenil (14 a 17 anos) -->
+            <tr>
+              <td rowspan="2" class="turma-nome">Juvenil<br><small>(14 a 17 anos)</small></td>
+              <td>Futebol</td>
+              <td>15h00 - 17h00</td>
+              <td>Terça e Quinta</td>
+            </tr>
+            <tr>
+              <td>Vôlei</td>
+              <td>19h00 - 21h00</td>
+              <td>Terça e Quinta</td>
+            </tr>
+
+            <!-- Sub-20 (18 a 20 anos) -->
+            <tr>
+              <td rowspan="2" class="turma-nome">Sub-20 / Avançado<br><small>(18 a 20 anos)</small></td>
+              <td>Futebol</td>
+              <td>19h00 - 21h00</td>
+              <td>Sexta-feira</td>
+            </tr>
+            <tr>
+              <td>Vôlei</td>
+              <td>19h00 - 21h00</td>
+              <td>Sábado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="acao-centro">
+        <a href="../index.html" class="btn-voltar">Voltar para a Página Inicial</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Escolinha de Futebol & Vôlei Craques. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../script/script.js"></script>
+</body>
+</html>
