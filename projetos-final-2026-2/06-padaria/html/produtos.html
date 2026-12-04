@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos | Padaria & Confeitaria Sabor Dourado</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html">🥖 Sabor Dourado</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="produtos.html" class="active">PRODUTOS</a></li>
+          <li><a href="encomendas.html">ENCOMENDAS</a></li>
+          <li><a href="contato.html">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-produtos">
+      <h2 class="titulo-principal">NOSSO CARDÁPIO</h2>
+      <div class="grid-unidades">
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Pão de Fermentação Natural</h3>
+            <p>Casca crocante e miolo alveolado (500g)</p>
+            <span class="telefone">R$ 18,00</span>
+          </div>
+        </div>
+
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Croissant Folhado</h3>
+            <p>Feito com manteiga francesa pura</p>
+            <span class="telefone">R$ 9,50</span>
+          </div>
+        </div>
+
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Torta de Morango</h3>
+            <p>Massa sablée, creme de baunilha e frutas frescas</p>
+            <span class="telefone">R$ 14,00 (fatia)</span>
+          </div>
+        </div>
+
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Cappuccino Cremoso</h3>
+            <p>Espresso, leite vaporizado e cacau em pó</p>
+            <span class="telefone">R$ 11,00</span>
+          </div>
+        </div>
+
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Pão de Queijo Mineiro</h3>
+            <p>Receita tradicional com queijo meia cura</p>
+            <span class="telefone">R$ 4,50 (unid)</span>
+          </div>
+        </div>
+
+        <div class="unidade-coluna" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80');">
+          <div class="unidade-info">
+            <h3>Sonho de Creme</h3>
+            <p>Massa fofinha polvilhada com açúcar e canela</p>
+            <span class="telefone">R$ 7,50</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Padaria Sabor Dourado. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>

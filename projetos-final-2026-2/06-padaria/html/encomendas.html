@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encomendas | Padaria & Confeitaria Sabor Dourado</title>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header-top">
+    <div class="nav-container-top">
+      <div class="logo-top">
+        <h1><a href="index.html">🥖 Sabor Dourado</a></h1>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="nav-menu-top" id="navMenu">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="produtos.html">PRODUTOS</a></li>
+          <li><a href="encomendas.html" class="active">ENCOMENDAS</a></li>
+          <li><a href="contato.html">CONTATO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="secao-pilares">
+      <h2 class="titulo-principal">FAÇA SUA ENCOMENDA</h2>
+      <div class="grid-pilares">
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Antecedência</h3>
+          <p>Pedidos de bolos e kits festa devem ser feitos com no mínimo 48h de antecedência.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h3>Kits Festa</h3>
+          <p>Opções completas com bolo, salgados assados, docinhos e refrigerantes.</p>
+        </div>
+        <div class="pilar-card">
+          <div class="pilar-icon"><i class="fa-solid fa-truck"></i></div>
+          <h3>Retirada ou Entrega</h3>
+          <p>Retire diretamente no balcão sem filas ou solicite entrega agendada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-formulario">
+      <div class="form-container">
+        <h3>Solicitar Orçamento</h3>
+        <form id="formEncomenda" class="form-padrao">
+          <div class="form-grupo">
+            <label for="nomeCliente">Nome Completo</label>
+            <input type="text" id="nomeCliente" required placeholder="Digite seu nome">
+          </div>
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label for="telefoneCliente">WhatsApp / Telefone</label>
+              <input type="tel" id="telefoneCliente" required placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-grupo">
+              <label for="dataEntrega">Data do Evento</label>
+              <input type="date" id="dataEntrega" required>
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label for="tipoPedido">Categoria do Pedido</label>
+            <select id="tipoPedido" required>
+              <option value="">Selecione uma opção...</option>
+              <option value="Bolo Decorado">Bolo Decorado</option>
+              <option value="Kit Festa">Kit Festa (Salgados + Doces)</option>
+              <option value="Cesta de Café da Manhã">Cesta de Café da Manhã</option>
+              <option value="Pães Especiais">Pães Especiais em Quantidade</option>
+            </select>
+          </div>
+
+          <div class="form-grupo">
+            <label for="detalhesPedido">Detalhes (Sabores, peso em kg, quantidade)</label>
+            <textarea id="detalhesPedido" rows="4" required placeholder="Ex: Bolo de chocolate com morango de 2kg + 100 salgados variados..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-enviar">Enviar Pedido de Encomenda</button>
+          <p id="feedbackEncomenda" class="feedback-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano"></span> Padaria Sabor Dourado. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>

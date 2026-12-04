@@ -1,19 +1,42 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // Menu Responsivo Mobile
-  const menuToggle = document.getElementById("menuToggle");
-  const navMenu = document.getElementById("navMenu");
+document.addEventListener('DOMContentLoaded', () => {
+  // Atualiza o ano no rodapé
+  const spanAno = document.getElementById('ano');
+  if (spanAno) {
+    spanAno.textContent = new Date().getFullYear();
+  }
+
+  // Menu Hambúrguer Mobile
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
 
   if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-      navMenu.classList.toggle("open");
-      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", !expanded);
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
     });
   }
 
-  // Atualizar Ano no Rodapé
-  const spanAno = document.getElementById("ano");
-  if (spanAno) {
-    spanAno.textContent = new Date().getFullYear();
+  // Envio do formulário de Encomendas
+  const formEncomenda = document.getElementById('formEncomenda');
+  if (formEncomenda) {
+    formEncomenda.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nomeCliente').value;
+      const feedback = document.getElementById('feedbackEncomenda');
+      feedback.textContent = `Obrigado, ${nome}! Recebemos sua solicitação de encomenda e entraremos em contato em breve.`;
+      formEncomenda.reset();
+    });
+  }
+
+  // Envio do formulário de Contato
+  const formContato = document.getElementById('formContato');
+  if (formContato) {
+    formContato.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nomeContato').value;
+      const feedback = document.getElementById('feedbackContato');
+      feedback.textContent = `Mensagem enviada com sucesso, ${nome}! Responderemos o mais breve possível.`;
+      formContato.reset();
+    });
   }
 });
